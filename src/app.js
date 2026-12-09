@@ -1,11 +1,20 @@
 import express from "express";
 
+import tratarErro from "./middlewares/erro.middlewares.js";
+import { criarErro } from "./utils/criarErro.js";
+
 const app = express();
 
 app.use(express.json());
 
 app.get/"/", (req, res_ => {
     res_.status(200).send("Bem vindo a API-ESTOQUE-LIONS");
+});
+
+app.get("/teste-erro", (req, res) => {
+    throw criarErro("Teste de erro", 400);
 })
+
+app.use(tratarErro);
 
 export default app;
